@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/rudderlabs/keydb/compare/v1.6.0...v1.6.1) (2026-12-02)
+
+
+### Miscellaneous
+
+* **deps:** bump rudder-go-kit to v0.86.1 ([#277](https://github.com/rudderlabs/keydb/issues/277)) ([f5b5a5b](https://github.com/rudderlabs/keydb/commit/f5b5a5bd02bd3ab17deeaa88768f1f1c03420c7a))
+
 ## [1.6.0](https://github.com/rudderlabs/keydb/compare/v1.5.2...v1.6.0) (2026-11-11)
 
 
