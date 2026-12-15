@@ -3,12 +3,16 @@ updates:
   - package-ecosystem: "gomod"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     cooldown:
       default-days: 7
       exclude:
         - "github.com/rudderlabs/*"
     groups:
+      go-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       go-deps:
         patterns:
           - "*"
@@ -18,22 +22,23 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     cooldown:
       default-days: 7
       exclude:
         - "rudderlabs/*"
     groups:
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       actions-deps:
         patterns:
           - "*"
-        update-types:
-          - "minor"
-          - "patch"
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     cooldown:
       default-days: 7
       # The docker ecosystem gets no security updates.
@@ -41,6 +46,10 @@ updates:
       exclude:
         - "golang"
         - "alpine"
+        - "rudderstack/*"
+    ignore:
+      # Our ECR bases: Dependabot has no ECR credentials.
+      - dependency-name: "rudderstack/*"
     groups:
       # golang has its own group: its PR also needs the go line in go.mod, so it must not hold back
       # an alpine trust-store bump. The first matching group wins.
@@ -50,6 +59,18 @@ updates:
       docker-deps:
         patterns:
           - "*"
-        update-types:
-          - "minor"
-          - "patch"
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "rudderstack/*"
+    ignore:
+      # Our ECR bases: Dependabot has no ECR credentials.
+      - dependency-name: "rudderstack/*"
+    groups:
+      compose-deps:
+        patterns:
+          - "*"

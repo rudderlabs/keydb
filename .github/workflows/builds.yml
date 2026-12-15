@@ -17,6 +17,7 @@ permissions: {}
 jobs:
   # ECR builds
   keydb-ecr:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.user.login != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository)
     permissions:
       contents: read # actions/checkout in the called workflow
       id-token: write # ECR role through OIDC in the called workflow
@@ -28,6 +29,7 @@ jobs:
       aws_ecr_region: ${{ vars.AWS_ECR_REGION }}
 
   keydb-scaler-ecr:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.user.login != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository)
     permissions:
       contents: read # actions/checkout in the called workflow
       id-token: write # ECR role through OIDC in the called workflow
