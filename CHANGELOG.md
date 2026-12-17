@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.6.1](https://github.com/rudderlabs/keydb/compare/v1.6.0...v1.6.1) (2026-12-17)
+
+
+### Miscellaneous
+
+* bump Go to 1.27.5, rudder-go-kit to v0.91.0, and align Dependabot CI ([#286](https://github.com/rudderlabs/keydb/issues/286)) ([c0b9c87](https://github.com/rudderlabs/keydb/commit/c0b9c87cfaa0d64ccd84a8ed52d89f0a2fa7a304))
+* **ci:** remove pr-description-enforcer workflow ([#285](https://github.com/rudderlabs/keydb/issues/285)) ([516d6cc](https://github.com/rudderlabs/keydb/commit/516d6ccfe828ebe0adc85bfc99f217dc87820b4c))
+* **ci:** report one create-manifest check on Dependabot PRs ([#290](https://github.com/rudderlabs/keydb/issues/290)) ([610aa9d](https://github.com/rudderlabs/keydb/commit/610aa9db3b0c78cd725fa1042984def6977402ec))
+* **deps:** bump alpine from 3.24.4 to 3.25.0 in the docker-deps group across 1 directory ([#283](https://github.com/rudderlabs/keydb/issues/283)) ([374a09c](https://github.com/rudderlabs/keydb/commit/374a09cf50ce2128c797ba85d30aa7677ca0c446))
+* **deps:** bump rudder-go-kit to v0.86.1 ([#277](https://github.com/rudderlabs/keydb/issues/277)) ([f5b5a5b](https://github.com/rudderlabs/keydb/commit/f5b5a5bd02bd3ab17deeaa88768f1f1c03420c7a))
+* **deps:** bump the actions-deps group across 1 directory with 7 updates ([#287](https://github.com/rudderlabs/keydb/issues/287)) ([d1a54ca](https://github.com/rudderlabs/keydb/commit/d1a54ca6a4e21368400b53dac68eb0bb4001d8b1))
+* **deps:** bump the go-deps group across 1 directory with 3 updates ([#289](https://github.com/rudderlabs/keydb/issues/289)) ([250f1e6](https://github.com/rudderlabs/keydb/commit/250f1e6e44f8b4a7bcdb46b89d7cf40675703fc4))
+
 ## [1.6.0](https://github.com/rudderlabs/keydb/compare/v1.5.2...v1.6.0) (2026-11-11)
 
 
