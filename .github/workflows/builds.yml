@@ -39,3 +39,27 @@ jobs:
       dockerfile: Dockerfile-scaler
       aws_ecr_iam_role_arn: ${{ vars.AWS_ECR_IAM_ROLE_ARN }}
       aws_ecr_region: ${{ vars.AWS_ECR_REGION }}
+
+  # The one required image check. The builds skip Dependabot and fork PRs, and a skipped reusable workflow reports
+  # none of its own jobs, so this job reports for both builds.
+  create-manifest:
+    if: ${{ always() }}
+    needs: [keydb-ecr, keydb-scaler-ecr]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        with:
+          egress-policy: audit
+
+      - name: Verify the image builds
+        if: >-
+          contains(needs.*.result, 'failure') ||
+          contains(needs.*.result, 'cancelled') ||
+          (contains(needs.*.result, 'skipped') &&
+          (github.event_name != 'pull_request' ||
+          (github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.user.login != 'dependabot[bot]')))
+        run: exit 1
