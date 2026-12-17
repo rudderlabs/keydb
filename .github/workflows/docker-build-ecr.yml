@@ -144,6 +144,11 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          # Base images come through the ECR pull-through cache: Docker Hub rate-limits anonymous pulls from shared runners.
+          buildkitd-config-inline: |
+            [registry."docker.io"]
+              mirrors = ["422074288268.dkr.ecr.us-east-1.amazonaws.com/docker-hub"]
 
       - name: Build, scan and push
         uses: rudderlabs/build-scan-push-action@f148854ba392b3260d4560cc03c7d91b73db203f # v2.5.0
